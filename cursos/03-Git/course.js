@@ -56,6 +56,19 @@ window.COURSE = {
           title: "Configura tu identidad una vez y olvídate.",
           lead: "Git firma cada commit con tu nombre y tu correo, así que necesita saber quién eres.",
           body: "Instala Git desde el instalador oficial en Windows o macOS, o con el gestor de paquetes de tu distribución en Linux, y comprueba la versión con «git --version». Después define tu identidad con «git config --global user.name» y «git config --global user.email», fija la rama inicial con «init.defaultBranch main» y activa el color con «color.ui auto». Puedes revisar todo con «git config --list».",
+          code: [
+            {
+              label: "Comprobar versión y configuración global",
+              lines: [
+                "git --version",
+                "git config --global user.name",
+                "git config --global user.email",
+                "git config --global init.defaultBranch main",
+                "git config --global color.ui auto",
+                "git config --list",
+              ],
+            },
+          ],
           note: {
             label: "MASTER O MAIN",
             text: "git init todavía crea master por defecto y avisa de que el nombre cambiará a main en Git 3.0. Configurar init.defaultBranch main evita esperar a esa versión y coincide con GitHub, GitLab y Bitbucket.",
@@ -88,6 +101,18 @@ window.COURSE = {
           title: "Un commit nace de elegir qué entra.",
           lead: "El camino mínimo va de una carpeta vacía a una captura registrada en el historial.",
           body: "Creas la carpeta, ejecutas «git init» y aparece la carpeta oculta .git/ con los datos del repositorio: Git no existe en una carpeta hasta ese momento. Al añadir un README.md, «git status» lo marca como untracked; «git add README.md» lo deja en staging y «git commit -m» registra la captura; «git log --oneline» muestra su identificador y su mensaje. Separar add y commit es lo que te permite decidir exactamente qué entra en cada captura.",
+          code: [
+            {
+              label: "Iniciar el repositorio y registrar el primer commit",
+              lines: [
+                "git init",
+                "git status",
+                "git add README.md",
+                "git commit",
+                "git log --oneline",
+              ],
+            },
+          ],
           note: {
             label: "PRÁCTICA RECOMENDADA",
             text: "Commits pequeños, un cambio lógico por commit y mensajes con prefijo (docs:, feat:, fix:). El historial se vuelve legible para personas y agentes.",
@@ -170,6 +195,12 @@ window.COURSE = {
           title: "Una rama es un puntero, no una copia.",
           lead: "Crear una rama solo escribe una referencia a un commit; no duplica archivos.",
           body: "Cada rama es un puntero móvil a un commit y avanza sola con cada commit nuevo que haces en ella. HEAD señala dónde estás: la rama activa o, si te desplazas, un commit suelto. Como no se copia nada, crear una rama es instantáneo y «git branch» las lista marcando con un asterisco la activa.",
+          code: [
+            {
+              label: "Listar ramas y marcar la activa",
+              lines: ["git branch"],
+            },
+          ],
           note: {
             label: "ESQUEMA MENTAL",
             text: "Rama = etiqueta móvil sobre un commit. HEAD = tu posición actual.",
@@ -202,6 +233,18 @@ window.COURSE = {
           title: "Switch y restore dividen un comando sobrecargado.",
           lead: "Git 2.23 separó el antiguo checkout en dos órdenes con una responsabilidad cada una.",
           body: "«git switch rama» cambia de rama, «git switch -c rama» la crea y te mueve a ella, y «git branch rama» solo la crea sin moverte. Para archivos está «git restore», que verás en el capítulo de staging. «git checkout» sigue funcionando y no está roto: era un comando sobrecargado que servía para ramas, archivos, mover HEAD y crear ramas con -b, y ahora se prefiere la versión explícita.",
+          code: [
+            {
+              label: "Cambiar, crear y listar ramas",
+              lines: [
+                "git switch rama",
+                "git switch -c rama",
+                "git branch rama",
+                "git checkout",
+                "git restore",
+              ],
+            },
+          ],
           note: {
             label: "MATIZ",
             text: "git checkout no está deprecado; simplemente reparte tareas que hoy tienen comandos más claros.",
@@ -237,6 +280,16 @@ window.COURSE = {
           title: "Merge puede avanzar o crear un commit de fusión.",
           lead: "Integras una rama moviéndote primero a la que recibe y ejecutando «git merge» desde ella.",
           body: "Si la rama que recibe no ha avanzado desde que nació la otra, Git hace fast-forward: mueve el puntero hacia delante sin crear commit y deja el historial lineal. Si ambas ramas avanzaron por separado, Git combina los estados con la estrategia ort y crea un commit de fusión con dos padres. Por ejemplo: «git switch main», «git merge feature/lista» y, para revisar el resultado, «git log --oneline --graph --all».",
+          code: [
+            {
+              label: "Integrar la rama y revisar el grafo",
+              lines: [
+                "git switch main",
+                "git merge feature/lista",
+                "git log --oneline --graph --all",
+              ],
+            },
+          ],
           note: {
             label: "CÓMO MIRARLO",
             text: "Si el grafo no muestra un commit con dos ramas unidas, la fusión fue fast-forward.",
@@ -272,6 +325,25 @@ window.COURSE = {
           title: "Un conflicto es una decisión, no un fallo.",
           lead: "Git se detiene cuando dos ramas tocan la misma zona del mismo archivo.",
           body: "Git marca el archivo con «<<<<<<<», «=======» y «>>>>>>>» y «git status» lista los archivos pendientes. Resuelves a mano: editas el archivo, eliges o combinas las versiones, haces «git add» y cierras la fusión con un commit; si prefieres cancelar, «git merge --abort» lo revierte. La práctica recomendada es usar ramas cortas con prefijo por tipo de trabajo (feature/, fix/, docs/, refactor/), un tema por rama e integrar a menudo; y no borrar ramas compartidas sin avisar, porque «git branch -D» descarta trabajo.",
+          code: [
+            {
+              label: "Marcadores que Git deja en el archivo",
+              lines: ["<<<<<<<", "=======", ">>>>>>>"],
+            },
+            {
+              label: "Resolver, cerrar o abortar la fusión",
+              lines: [
+                "git status",
+                "git add",
+                "git commit",
+                "git merge --abort",
+              ],
+            },
+            {
+              label: "Borrar una rama descartando su trabajo",
+              lines: ["git branch -D"],
+            },
+          ],
           note: {
             label: "PRÁCTICA RECOMENDADA",
             text: "Ramas cortas, un tema por rama y prefijos de tipo. Cuanto antes integras, menos conflictos acumulas.",
@@ -353,6 +425,12 @@ window.COURSE = {
           title: "Tus cambios viajan por tres áreas.",
           lead: "Working tree, staging e historial separan lo que editas de lo que guardas.",
           body: "El working tree es la carpeta donde editas archivos; el staging o índice guarda los cambios preparados para el próximo commit; el historial reúne los commits ya creados, donde apunta HEAD. El flujo normal es editar, ejecutar «git add» y cerrar con «git commit». Esa separación es lo que te deja elegir qué entra exactamente en cada captura.",
+          code: [
+            {
+              label: "Pasar los cambios al staging y al historial",
+              lines: ["git add", "git commit"],
+            },
+          ],
           note: {
             label: "ESQUEMA MENTAL",
             text: "Working tree → staging (git add) → historial (git commit).",
@@ -383,6 +461,16 @@ window.COURSE = {
           title: "Status te dice dónde estás antes de actuar.",
           lead: "«git status» es el comando que más usarás: responde qué cambió y qué está preparado.",
           body: "La salida larga agrupa los cambios preparados, los modificados sin preparar y los archivos untracked. Con «git status --short --branch» lo ves de un vistazo: la línea «## main...origin/main» indica la rama y su relación con la remota, y los códigos distinguen estados. Por ejemplo, « M» es modificado sin preparar, «A » es añadido al staging y «??» es untracked. La práctica recomendada es revisar el estado corto antes de commitear, fusionar o dar por cerrado un trabajo.",
+          code: [
+            {
+              label: "Consultar estado y relación con la remota",
+              lines: ["git status", "git status --short --branch"],
+            },
+            {
+              label: "Salida: rama y códigos de cada archivo",
+              lines: ["## main...origin/main", " M notas.txt", "A ", "??"],
+            },
+          ],
           note: {
             label: "PRÁCTICA RECOMENDADA",
             text: "Revisa git status --short --branch antes de cada commit y de cada fusión: es la forma más rápida de detectar lo que se cuela.",
@@ -414,6 +502,19 @@ window.COURSE = {
           title: "Diff compara; restore deshace sin atajos.",
           lead: "«git diff» enseña la diferencia entre áreas y «git restore» mueve o descarta cambios.",
           body: "«git diff» compara el working tree con el staging, y «git diff --staged» compara el staging con el último commit. Para sacar un archivo del staging sin tocar su contenido tienes «git restore --staged archivo.txt». En cambio, «git restore archivo.txt» descarta los cambios del working tree y los pierde, así que conviene mirar el diff antes de lanzarlo.",
+          code: [
+            {
+              label: "Comparar working tree, staging e historial",
+              lines: ["git diff", "git diff --staged"],
+            },
+            {
+              label: "Sacar del staging o descartar cambios",
+              lines: [
+                "git restore --staged archivo.txt",
+                "git restore archivo.txt",
+              ],
+            },
+          ],
           note: {
             label: "CUIDADO",
             text: "git restore archivo.txt destruye cambios sin commitear sin pedir confirmación; es irreversible desde Git.",
@@ -526,6 +627,12 @@ window.COURSE = {
           title: "Rebase reaplica tus commits sobre otra punta.",
           lead: "El resultado es un historial lineal, como si hubieras empezado a trabajar más tarde.",
           body: "Estando en tu rama, ejecutas «git switch feature» y después «git rebase main». Git toma los commits de feature y los vuelve a aplicar sobre la punta de main, ya con los cambios nuevos de main debajo. No aparece commit de fusión y el historial queda en línea recta.",
+          code: [
+            {
+              label: "Situarse en la rama y reaplicar sobre main",
+              lines: ["git switch feature", "git rebase main"],
+            },
+          ],
           note: {
             label: "CONSECUENCIA",
             text: "Los commits reaplicados son commits nuevos: cambian sus SHA aunque el contenido sea el mismo.",
@@ -592,6 +699,25 @@ window.COURSE = {
           title: "Nunca reescribas commits que ya compartiste.",
           lead: "La regla de oro del rebase protege a cualquiera que haya partido de tu historial.",
           body: "Si reescribes commits que ya están en el remoto, los clones de otras personas divergen y sus «pull» acaban en conflictos; para arreglarlo suele hacer falta «git push --force» o «--force-with-lease». La regla de oro es tajante: rebase solo sobre tu historial local, antes de publicarlo. Para integrar cambios remotos sin ensuciar, «git pull --rebase» reaplica tus commits locales sobre la punta remota; con historia divergente y sin «pull.rebase» ni «pull.ff» configurados, «git pull» aborta y te pide elegir entre --rebase, --no-rebase o --ff-only. Y «git rebase -i HEAD~3» te permite reordenar, renombrar, combinar con squash o descartar commits locales mediante pick, reword, squash y drop.",
+          code: [
+            {
+              label: "Integrar el remoto y elegir estrategia",
+              lines: [
+                "git pull",
+                "git pull --rebase",
+                "git pull --no-rebase",
+                "git pull --ff-only",
+              ],
+            },
+            {
+              label: "Reescribir solo commits locales",
+              lines: ["git rebase -i HEAD~3"],
+            },
+            {
+              label: "Forzar el remoto con autorización y cautela",
+              lines: ["git push --force", "git push --force-with-lease"],
+            },
+          ],
           note: {
             label: "REGLA DE ORO",
             text: "Rebase solo lo que aún no has compartido: si alguien ya partió de esos commits, reescribirlos rompe su sincronización.",
@@ -672,6 +798,16 @@ window.COURSE = {
           title: "Mirar el pasado no obliga a cambiar tu rama.",
           lead: "Puedes leer el historial o inspeccionar un commit antiguo sin alterar el trabajo actual.",
           body: "git log --oneline --graph --all resume los commits y el grafo de ramas, y git show <SHA> enseña qué cambió en uno concreto. Con git switch --detach <SHA> colocas HEAD directamente en un commit para mirar o experimentar sin rama. En ese modo detached, los commits nuevos no cuelgan de ninguna rama y se pierden al volver a una; si vas a quedarte, créala con git switch -c mi-rama.",
+          code: [
+            {
+              label: "Inspeccionar historial y commits",
+              lines: ["git log --oneline --graph --all", "git show <SHA>"],
+            },
+            {
+              label: "Inspeccionar un commit o guardar el experimento",
+              lines: ["git switch --detach <SHA>", "git switch -c mi-rama"],
+            },
+          ],
           note: {
             label: "PARA QUEDARSE",
             text: "Desde el modo detached, git switch -c mi-rama convierte el experimento en trabajo guardado.",
@@ -707,6 +843,12 @@ window.COURSE = {
           title: "El reflog recuerda lo que dejó de estar en una rama.",
           lead: "Cada movimiento de HEAD queda anotado en git reflog con el SHA al que apuntaba.",
           body: "Commits, resets, cambios de rama, checkouts y merges dejan rastro en ese diario. Si un reset o un rebase te deja sin commits que creías perdidos, localiza ahí el SHA y recupera ese estado creando una rama o moviendo la tuya. Es una red de seguridad local: no se publica en el remoto ni sustituye a las ramas.",
+          code: [
+            {
+              label: "Revisar el diario local de movimientos de HEAD",
+              lines: ["git reflog"],
+            },
+          ],
           note: {
             label: "CUIDADO",
             text: "Una entrada del reflog no es una rama; para conservar ese estado, apúntalo con una rama.",
@@ -730,6 +872,16 @@ window.COURSE = {
           title: "Reset mueve HEAD; el modo decide qué pasa con los cambios.",
           lead: "Soft conserva, mixed desprepara y hard descarta.",
           body: "Con --soft el commit desaparece pero los cambios siguen preparados en staging; con --mixed, el modo por defecto, pasan a estar sin preparar en el working tree; con --hard se descartan tanto staging como working tree. --hard puede destruir trabajo no commiteado sin posibilidad de recuperarlo. No uses reset sobre historia ya publicada: reescribiría commits que otros comparten.",
+          code: [
+            {
+              label: "Elegir qué conserva reset en cada modo",
+              lines: [
+                "git reset --soft",
+                "git reset --mixed",
+                "git reset --hard",
+              ],
+            },
+          ],
           note: {
             label: "USO TÍPICO",
             text: "--soft sirve para reagrupar commits y --mixed para deshacer un commit y rehacerlo con más cuidado.",
@@ -760,6 +912,16 @@ window.COURSE = {
           title: "Deshacer un archivo no es deshacer un commit publicado.",
           lead: "Restore trabaja sobre archivos; revert crea un commit inverso para historia compartida.",
           body: "git restore archivo descarta sus cambios del working tree y git restore --staged archivo lo saca del staging sin tocar el contenido; ninguna de las dos mueve HEAD. Para deshacer un commit que ya está publicado, git revert crea un commit nuevo con el cambio inverso y no reescribe historia. git checkout sigue funcionando, pero está sobrecargado; switch y restore separan cambio de rama y restauración de archivos.",
+          code: [
+            {
+              label: "Restaurar archivos sin mover HEAD",
+              lines: ["git restore archivo", "git restore --staged archivo"],
+            },
+            {
+              label: "Deshacer un commit publicado sin reescribir historia",
+              lines: ["git revert <SHA>"],
+            },
+          ],
           note: {
             label: "REGLA RÁPIDA",
             text: "Restore para archivos, reset para historia local y revert para historia compartida.",
@@ -844,6 +1006,20 @@ window.COURSE = {
           title: "Origin es una convención, no una pieza especial de Git.",
           lead: "Clone copia el repositorio con su historial y push -u fija la rama remota de seguimiento.",
           body: "git clone <url> crea una copia local con las referencias remotas ya configuradas, mientras que git remote add origin <url> enlaza un repositorio ya creado y git remote -v muestra las URLs. La primera vez que publicas una rama, git push -u origin main envía los commits y fija el upstream; después basta git push. Git rechaza un push que no sea fast-forward, así que si el remoto avanzó, integra primero sus cambios.",
+          code: [
+            {
+              label: "Crear la copia local o enlazar el remoto",
+              lines: [
+                "git clone <url>",
+                "git remote add origin <url>",
+                "git remote -v",
+              ],
+            },
+            {
+              label: "Publicar la rama y fijar el upstream",
+              lines: ["git push -u origin main", "git push"],
+            },
+          ],
           note: {
             label: "NOMBRE HABITUAL",
             text: "origin es solo el nombre convencional del remoto principal; puedes usar cualquier otro.",
@@ -875,6 +1051,22 @@ window.COURSE = {
           title: "Fetch descarga; pull además integra.",
           lead: "Elegir entre uno y otro es elegir si tu working tree se toca ahora o después.",
           body: "Fetch actualiza las referencias remotas para que puedas revisar o fusionar más tarde sin modificar el working tree. Pull es fetch seguido de una integración; si la historia ha divergido y no tienes configurados pull.rebase ni pull.ff, Git aborta y te pide elegir entre --rebase, --no-rebase o --ff-only. La práctica recomendada es integrar con pull --rebase, trabajar con commits pequeños y comprobar git status --short --branch antes de publicar.",
+          code: [
+            {
+              label: "Descargar referencias y revisar qué llegó",
+              lines: ["git fetch", "git log HEAD..origin/main"],
+            },
+            {
+              label: "Integrar cambios y comprobar la rama",
+              lines: [
+                "git pull",
+                "git pull --rebase",
+                "git pull --no-rebase",
+                "git pull --ff-only",
+                "git status --short --branch",
+              ],
+            },
+          ],
           note: {
             label: "ANTES DE INTEGRAR",
             text: "Si solo quieres ver qué llegó: git fetch y después git log HEAD..origin/main.",
@@ -910,6 +1102,20 @@ window.COURSE = {
           title: "Un tag fija una versión; cherry-pick trae un commit suelto.",
           lead: "Dos herramientas distintas para señalar el historial o mover una pieza concreta.",
           body: "Los tags anotados, creados con git tag -a v1.0.0 -m mensaje, guardan autor, fecha y mensaje y son la opción recomendada para releases; los ligeros solo apuntan a un commit. Los tags no se suben con git push normal: se publican con git push origin v1.0.0 o git push origin --tags. Cuando solo necesitas un commit puntual de otra rama, git cherry-pick <SHA> lo aplica como commit nuevo; si ese commit ya estaba publicado, quedaría duplicado.",
+          code: [
+            {
+              label: "Crear un tag anotado",
+              lines: ["git tag -a v1.0.0 -m mensaje"],
+            },
+            {
+              label: "Publicar los tags",
+              lines: ["git push origin v1.0.0", "git push origin --tags"],
+            },
+            {
+              label: "Traer un commit concreto de otra rama",
+              lines: ["git cherry-pick <SHA>"],
+            },
+          ],
           note: {
             label: "NO CONFUNDIR",
             text: "Cherry-pick trae un commit concreto; merge integra la rama entera.",
@@ -945,6 +1151,25 @@ window.COURSE = {
           title: "Un conflicto es una pregunta, no un fallo.",
           lead: "Cuando dos ramas tocan la misma zona del mismo archivo, Git te pide que decidas tú.",
           body: "Git status lista los archivos sin resolver y dentro verás marcadores <<<<<<<, ======= y >>>>>>> con ambas versiones. Abre cada archivo, decide qué se queda —a veces partes de los dos lados—, borra los marcadores y marca el archivo con git add. Después cierra la fusión con git commit; si te bloqueas, git merge --abort o git rebase --abort devuelven el estado previo.",
+          code: [
+            {
+              label: "Marcadores que Git deja en el archivo",
+              lines: ["<<<<<<<", "=======", ">>>>>>>"],
+            },
+            {
+              label: "Ver el conflicto, marcarlo resuelto y cerrar",
+              lines: [
+                "git status",
+                "git add <archivo>",
+                "git commit",
+                "git rebase --continue",
+              ],
+            },
+            {
+              label: "Cancelar la operación en curso",
+              lines: ["git merge --abort", "git rebase --abort"],
+            },
+          ],
           note: {
             label: "EN UN REBASE",
             text: "Tras resolver y hacer git add, la operación continúa con git rebase --continue.",
@@ -1026,6 +1251,28 @@ window.COURSE = {
           title: "Una rama por tarea, verificada antes de integrar.",
           lead: "Main estable, cambios pequeños en una rama corta y una integración trazable.",
           body: "Crea una rama con prefijo de tipo (feature/, fix/, docs/, refactor/, chore/) desde main actualizado con git pull --rebase. Haz commits pequeños y, antes de integrar, ejecuta tres comprobaciones: git status --short --branch, git diff main...HEAD y git log --oneline --decorate main..HEAD. Después actualiza main y fusiona con git merge --no-ff para dejar un commit de fusión que documente la integración; no mantengas una rama develop por defecto si el proyecto no la necesita.",
+          code: [
+            {
+              label: "Actualizar main y crear la rama corta",
+              lines: [
+                "git switch main",
+                "git pull --rebase",
+                "git switch -c feature/mi-cambio",
+              ],
+            },
+            {
+              label: "Comprobar el estado antes de integrar",
+              lines: [
+                "git status --short --branch",
+                "git diff main...HEAD",
+                "git log --oneline --decorate main..HEAD",
+              ],
+            },
+            {
+              label: "Integrar con un commit de fusión",
+              lines: ["git merge --no-ff feature/mi-cambio"],
+            },
+          ],
           note: {
             label: "PRÁCTICA RECOMENDADA",
             text: "Ramas cortas y fusionadas a menudo reducen conflictos y facilitan la revisión.",
@@ -1058,6 +1305,16 @@ window.COURSE = {
           title: "El mensaje del commit también es interfaz.",
           lead: "Un formato tipo(ámbito): descripción hace el historial legible para personas y agentes.",
           body: "Conventional Commits fija el formato tipo(ámbito): descripción con tipos como feat, fix, docs, refactor, test y build. Un mensaje como feat(auth): añade validación del token dice qué cambia y dónde sin abrir el diff, y permite filtrar con git log --grep=^fix o generar changelogs. Para un agente que retoma el repositorio, el mensaje es la primera pista de la intención del commit.",
+          code: [
+            {
+              label: "Ejemplo de mensaje convencional",
+              lines: ["feat(auth): añade validación del token"],
+            },
+            {
+              label: "Filtrar el historial por tipo de commit",
+              lines: ["git log --grep=^fix"],
+            },
+          ],
           note: {
             label: "RECOMENDACIÓN",
             text: "Un commit atómico con un solo cambio lógico es más fácil de revisar, revertir y documentar.",
@@ -1091,6 +1348,19 @@ window.COURSE = {
           title: "Lo destructivo no se hace por iniciativa propia.",
           lead: "Un agente pide autorización antes de reescribir historia o borrar trabajo.",
           body: "La práctica recomendada con agentes es que git reset --hard, git clean, el rebase sobre historia publicada, git push --force, git branch -D y el push directo a main requieran autorización explícita del usuario. El agente tampoco hace commit ni push por su cuenta: espera a que se lo pidan. Esas operaciones pueden borrar cambios locales o romper el trabajo de otros, y el permiso se pide antes, no después.",
+          code: [
+            {
+              label: "Operaciones que requieren autorización explícita",
+              lines: [
+                "git reset --hard",
+                "git clean",
+                "git rebase sobre historia publicada",
+                "git push --force",
+                "git branch -D",
+                "git push directo a main",
+              ],
+            },
+          ],
           note: {
             label: "DECISIÓN DEL USUARIO",
             text: "Autorizar una operación destructiva no se deduce de que el resultado parezca correcto.",
@@ -1124,6 +1394,16 @@ window.COURSE = {
           title: "No se declara terminado sin evidencia.",
           lead: "Tres comandos responden si el trabajo está listo y qué controles lo refuerzan.",
           body: "Las tres comprobaciones previas a integrar responden a tres preguntas: si el árbol está limpio y cómo va respecto a la remota, qué cambiaría al fusionar y qué commits aporta la rama. Para reforzar el proceso, los hooks de cliente (.git/hooks o core.hooksPath) validan mensajes o pruebas antes del commit; la protección de rama en el servidor bloquea pushes directos y force-push a main, y la CI ejecuta las pruebas antes de permitir la integración. Git no impide por sí solo un mensaje deficiente ni un push a main en un repositorio sin reglas: eso lo añaden los hooks y la configuración del servidor.",
+          code: [
+            {
+              label: "Tres comprobaciones antes de integrar",
+              lines: [
+                "git status --short --branch",
+                "git diff main...HEAD",
+                "git log --oneline --decorate main..HEAD",
+              ],
+            },
+          ],
           note: {
             label: "CRITERIO",
             text: "Si no puedes responder las tres preguntas con evidencia, el trabajo todavía no está listo.",
@@ -1156,6 +1436,42 @@ window.COURSE = {
             "La chuleta cierra el curso: comandos y vocabulario en una vista.",
           lead: "Tres bloques de comandos y un glosario para volver cuando haga falta.",
           body: "Configuración e inicio: git init, git status, git add, git commit y git log. Cambios y ramas: git switch, git restore, git merge, git rebase, git reset, git revert y git reflog. Remotos y colaboración: git clone, git remote, git fetch, git pull, git push, git tag y git cherry-pick. Glosario esencial: commit y SHA, rama como puntero, HEAD, staging, working tree, upstream, fast-forward y conflicto.",
+          code: [
+            {
+              label: "Configuración e inicio",
+              lines: [
+                "git init",
+                "git status",
+                "git add",
+                "git commit",
+                "git log",
+              ],
+            },
+            {
+              label: "Cambios y ramas",
+              lines: [
+                "git switch",
+                "git restore",
+                "git merge",
+                "git rebase",
+                "git reset",
+                "git revert",
+                "git reflog",
+              ],
+            },
+            {
+              label: "Remotos y colaboración",
+              lines: [
+                "git clone",
+                "git remote",
+                "git fetch",
+                "git pull",
+                "git push",
+                "git tag",
+                "git cherry-pick",
+              ],
+            },
+          ],
           note: {
             label: "PARA ORIENTARTE",
             text: "Ante la duda, pregunta qué área toca el comando: working tree, staging o historial.",
