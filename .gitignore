@@ -1,0 +1,40 @@
+# --- Ruido de SO ----------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# --- Editor e IDE ---------------------------------------------------------------
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Estado local de herramientas de IA ------------------------------------------
+# Memoria ACM fuera de Git; todo acceso legítimo pasa por el CLI: acm start/aif.
+.agent-memory/
+.atl/
+.codegraph/
+.engram/
+.impeccable/
+.pi/
+.playwright-cli/
+.skills/
+.explanations/
+
+# --- Tablero tasks-ai -------------------------------------------------------------
+# El estado y el binario incrustado quedan fuera; las instrucciones, el contrato
+# de etiquetas y los ajustes sí se versionan. En .run/ vive el estado del
+# orquestador y los registros de los servidores locales.
+.tasks-ai/tasks.db
+.tasks-ai/tasks.db-wal
+.tasks-ai/tasks.db-shm
+.tasks-ai/bin/
+.tasks-ai/extensions/
+.run/
+
+# --- Secretos ---------------------------------------------------------------------
+*.pem
+*.key
+.env
+.env.*
