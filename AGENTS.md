@@ -18,8 +18,7 @@ enlaza, no se duplica.
 
 ## Estructura
 
-`cursos/NN-Nombre/` es un curso autocontenido; no hay plantilla compartida entre
-cursos:
+`cursos/NN-Nombre/` es un curso autocontenido, generado desde `plantilla/`:
 
 - `index.html`: estructura y semántica de la vista.
 - `styles.css`: identidad visual, diseño responsive, modo claro y oscuro.
@@ -27,9 +26,13 @@ cursos:
 - `course.js`: contenido del curso en `window.COURSE`, separado de la plantilla.
 - `logo.svg`, `favicon.svg`, `README.md`: identidad gráfica y documentación del curso.
 
-Un curso nuevo se crea copiando la estructura de uno existente y sustituyendo
-`course.js` y los recursos; la lógica de `app.js` solo se toca si el curso la
-necesita de verdad.
+`plantilla/` es la fuente única del motor: sus `app.js`, `styles.css` e
+`index.html` (con marcadores `{{...}}`) se copian a cada curso. Un curso nuevo se
+crea con `./scripts/nuevo-curso.sh NN-Nombre "Título" "Subtítulo"`, que estampa
+los metadatos; después solo se escribe `course.js` y se ajustan origen y README.
+Un cambio del motor se hace en `plantilla/`, se propaga a los cursos y se
+comprueba con `./scripts/nuevo-curso.sh --check`, que informa de cualquier
+deriva.
 
 ## Convención front-end (tríada separada)
 
