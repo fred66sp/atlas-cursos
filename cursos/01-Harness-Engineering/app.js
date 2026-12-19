@@ -88,6 +88,15 @@
         return "";
     }
   }
+  function codeBlocks(blocks) {
+    if (!blocks?.length) return "";
+    return blocks
+      .map(
+        (b) =>
+          `<div class="code-block">${b.label ? `<div class="code-label">${esc(b.label)}</div>` : ""}<pre><code>${esc(b.lines.join("\n"))}</code></pre></div>`,
+      )
+      .join("");
+  }
   function current() {
     if (s.chapter >= chapters.length)
       return { kind: s.finalExam?.passed ? "finish" : "final" };
@@ -144,7 +153,7 @@
     $("quizWrap").hidden = false;
     $("quizIndex").textContent = `PASO ${s.step + 1} / ${ch.steps.length}`;
     $("lesson").innerHTML =
-      `<div class="lesson-kicker"><span class="kicker-rule"></span>${esc(b.tag)}</div><h1>${esc(b.title)}</h1><p class="lead">${esc(b.lead)}</p><p class="body-copy">${esc(b.body)}</p>${diagram(b.visual)}<div class="note"><div class="note-symbol">✦</div><div><div class="note-label">${esc(b.note.label)}</div><p>${esc(b.note.text)}</p></div></div>`;
+      `<div class="lesson-kicker"><span class="kicker-rule"></span>${esc(b.tag)}</div><h1>${esc(b.title)}</h1><p class="lead">${esc(b.lead)}</p><p class="body-copy">${esc(b.body)}</p>${codeBlocks(b.code)}${diagram(b.visual)}<div class="note"><div class="note-symbol">✦</div><div><div class="note-label">${esc(b.note.label)}</div><p>${esc(b.note.text)}</p></div></div>`;
     $("quizQuestion").textContent = b.question;
     const ans = s.stepAnswers[b.id];
     $("options").innerHTML = b.options

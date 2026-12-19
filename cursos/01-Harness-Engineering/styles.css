@@ -388,6 +388,36 @@ h1 em {
   color: var(--muted);
   max-width: 820px;
 }
+.code-block {
+  margin: 22px 0;
+  max-width: 820px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.code-label {
+  padding: 9px 16px;
+  border-bottom: 1px solid var(--stroke);
+  color: var(--subtle);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.code-block pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+}
+.code-block code {
+  font-family:
+    ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre;
+}
 .diagram {
   margin: 31px 0 26px;
   border: 1px solid var(--stroke);
@@ -945,6 +975,12 @@ h1 em {
   }
   .body-copy {
     font-size: 14px;
+  }
+  .code-block pre {
+    padding: 13px 14px;
+  }
+  .code-block code {
+    font-size: 12px;
   }
   .diagram {
     padding: 20px 14px;
